@@ -23,27 +23,33 @@ public class ArcadeDrive extends OpMode {
     public void loop() {
         robot.loop();
 
-/*Define gamepad input variables in double precision floating point data type, for when magnitude 
-and +- sign are needed for determing  quadrant of direction.
-Ορισμός μεταβλητών από το χειριστήριο με τύπο δεδομένων κινητής υποδιαστολής διπλής ακρίβειας,
-για όταν χρειάζονται μέτρο και πρόσημο για καθορισμό τεταρτημόριο κατεύθυνσης.*/
+/**
+ * Define gamepad input variables in double precision floating point data type, for when magnitude 
+*and +- sign are needed for determining  quadrant of direction.
+*Ορισμός μεταβλητών από το χειριστήριο με τύπο δεδομένων κινητής υποδιαστολής διπλής ακρίβειας,
+*για όταν χρειάζονται μέτρο και πρόσημο για καθορισμό τεταρτημόριο κατεύθυνσης.
+*/
 
         double x = gamepad1.left_stick_x;
         double y = -gamepad1.left_stick_y;
 
-/*Absolute value double floating point precision for when magnitude is needed without +- sign for principal vector.
-Απόλυτη μορφή τιμών διπλής ακρίβειας υποδιαστολής για όταν χρειάζεται το μέτρο χωρίς το πρόσημο για το κύριο διάνυσμα.*/  
+/**
+ * Absolute value double floating point precision for when magnitude is needed without +- sign for principal vector.
+*Απόλυτη μορφή τιμών διπλής ακρίβειας υποδιαστολής για όταν χρειάζεται το μέτρο χωρίς το πρόσημο για το κύριο διάνυσμα.
+*/  
 
         double abs_x = Math.abs(x);
         double abs_y = Math.abs(y);
 
-/*Deadzone boundary for accidental activation of gamepad and smooth acceleration from zero to low speed
-Νεκρή ζώνη για τυχαία ενεργοποίηση χειριστήριου, ομαλή επιτάχυνση από μηδέν σε μικρές ταχύτητες.
-Sensitivity percentage coefficient gradient for transforming gamepad input to motor power output
-from 0%(0) for |x|=0.05 to 100%(1.0) for |x| =0.15, for low speed acceleration. Independent control for x and y.
-Συντελεστής διαβάθμισης ποσοστού ευαισθησίας για μετατροπή είσοδο από το χειριστήριο σε έξοδο ισχύ για μοτέρ, 
-από 0%(0) για |x|=0.05 μέχρι 100%(1.0) για |x| =0.15, για επιτάχυνση σε χαμηλές ταχύτητες. Ανεξάρτητος έλεγχος
-για x και y.*/
+/**
+ * Deadzone boundary for accidental activation of gamepad and smooth acceleration from zero to low speed
+*Νεκρή ζώνη για τυχαία ενεργοποίηση χειριστήριου, ομαλή επιτάχυνση από μηδέν σε μικρές ταχύτητες.
+*Sensitivity percentage coefficient gradient for transforming gamepad input to motor power output
+*from 0%(0) for |x|=0.05 to 100%(1.0) for |x| =0.15, for low speed acceleration. Independent control for x and y.
+*Συντελεστής διαβάθμισης ποσοστού ευαισθησίας για μετατροπή είσοδο από το χειριστήριο σε έξοδο ισχύ για μοτέρ, 
+*από 0%(0) για |x|=0.05 μέχρι 100%(1.0) για |x| =0.15, για επιτάχυνση σε χαμηλές ταχύτητες. Ανεξάρτητος έλεγχος
+*για x και y.
+*/
 
         if (abs_x < 0.05) {
             x = 0.0;
@@ -64,10 +70,12 @@ from 0%(0) for |x|=0.05 to 100%(1.0) for |x| =0.15, for low speed acceleration. 
             abs_y = Math.abs(y);
         }
 
-//Turn Cartesian coordinates into polar 
-//Vector angle of x and y produced from arctangent (atan2)
-//Μετατροπή ορθογώνιες συντεταγμένες σε πολικές
-//Γωνία διανύσματος x και y παράγεται από τόξο εφαπτομένης (atan2) 
+/**
+* Turn Cartesian coordinates into polar 
+*Vector angle of x and y produced from arctangent (atan2)
+*Μετατροπή ορθογώνιες συντεταγμένες σε πολικές
+*Γωνία διανύσματος x και y παράγεται από τόξο εφαπτομένης (atan2) 
+*/
 
         double modulus =  Math.hypot(abs_x, abs_y);
         double angle = Math.atan2(abs_y, abs_x);
@@ -85,8 +93,8 @@ from 0%(0) for |x|=0.05 to 100%(1.0) for |x| =0.15, for low speed acceleration. 
         double l, r;
         double l_r_diff;
         if (x != 0 && y != 0) {
-//If 1st quadrant
-//Εάν 1ο τεταρτημόριο
+//If 1st quadrant.
+//Εάν 1ο τεταρτημόριο.
             if (x > 0 && y > 0) {
                 l = modulus;
 //Sine component.
@@ -126,8 +134,8 @@ from 0%(0) for |x|=0.05 to 100%(1.0) for |x| =0.15, for low speed acceleration. 
                 r = -r;
                 l = -l;
             } 
-    //If 4th quadrant
-    //Εάν 4ο τεταρτημόριο
+    //If 4th quadrant.
+    //Εάν 4ο τεταρτημόριο.
             else {
                 l = modulus;
                 r = modulus * Math.sin(angle);
@@ -138,32 +146,31 @@ from 0%(0) for |x|=0.05 to 100%(1.0) for |x| =0.15, for low speed acceleration. 
                 }
                 r = -r;
                 l = -l;
-        }
+            }
 //Only forward or reverse.
 //Μόνο μπρος ή όπισθεν.
-else if (x == 0 && y != 0) {
-    l = r = y;
-} 
-else if (x != 0 && y == 0) {
-    //If spinning clockwise (right)
-    //Εάν περιστρέφεται δεξιόστροφα
-    if (x > 0) {
-        l = abs_x;
-        r = -abs_x;
-    }
-     //If spinning counterclockwise (left)
-    //Εάν περιστρέφεται αριστερόστροφα
-    else {
-        r = abs_x;
-        l = -abs_x;
-    }
-} 
+        else if (x == 0 && y != 0) {
+            l = r = y;
+        } 
+        else if (x != 0 && y == 0) {
+    //If spinning clockwise (right).
+    //Εάν περιστρέφεται δεξιόστροφα.
+            if (x > 0) {
+                l = abs_x;
+                r = -abs_x;
+            }
+     //If spinning counterclockwise (left).
+    //Εάν περιστρέφεται αριστερόστροφα.
+            else {
+                r = abs_x;
+                l = -abs_x;
+            }
+        } 
 // Stationary
 //Ακίνητο
-else {
-    l = r = 0.0;
-}
-
+        else {
+            l = r = 0.0;
+        }
         robot.setMotors(l, l, r, r, true);
     }
 }
