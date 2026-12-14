@@ -2,7 +2,7 @@ print("Προαιρετικό διάβασμα οδηγιών, Πάτα 'ENTER' 
 print('\n')
 print("Βάση δεδομένων για εβδομαδιαίο ωρολόγιο πρόγραμμα ΕΠΑΛ Μεσσήνης, αλλά με δομή και οπτική")
 print("γωνία ανά τμήματος αντί για το συνηθισμένο συνολικό πρόγραμμα, επιτρέπει ανάγνωση/εκχώρηση/τροποποίηση/αποθήκευση")
-print("Γεράσιμος Χριστοφύλλης: Έκδοση: Ανεξάρτητα Εκτελέσιμη δοκιμαστική έκδοση 1.4 με διαγνωστική λειτουργία")
+print("Γεράσιμος Χριστοφύλλης (yerasimosgreek@gmail.com: Έκδοση: Ανεξάρτητα Εκτελέσιμη δοκιμαστική έκδοση 1.4 με διαγνωστική λειτουργία")
 print('\n')
 print("->Εκτεταμένο έλεγχο ορθότητας και συνοχής για την εσωτερική λειτουργία εκχώρησης ονομάτων και των εξωτερικών αρχείων αναφοράς/ευρετηρίου JSON")
 print("->Αριθμητικοί δείκτες μενού επιλογής, και γενικώς η διεπαφή, προσαρμόζονται μετά την πρόσθεση, αφαίρεση ή αλλαγή κατανομής δασκάλων στη βάση δεδομένων")
@@ -15,6 +15,8 @@ print("επιβεβαίωση διαγραφής και μεταφοράς απ�
 print("τα άλλα 3 τμήματα ειδικότητας στην ίδια ώρα και μέρα, γίνονται κενά.")
 print("->Η λίστα 'teacher_name_list' ενσωματώνει στις τελευταίες 2 θέσεις του, τις ετικέτες για επιλογές λειτουργίας,")
 print("αντί να είναι ξεχωριστά. Η παραποίηση λίστας εντοπίζεται ευκολότατα απο την  αλλοίωση των πιο κρίσιμων στοιχείων του")
+print("->Ανίχνευση, ενημέρωση και αυτόματη διόρθωση ελλειπή πληροφοριών μαθημάτων γενικής παιδείας:")
+print("Αν ο δάσκαλος  διδάσκει σε 1, 2, ή 3 τμήματα(του Β1 ή του Γ1) ταυτόχρονα την ίδια ώρα και μέρα και όχι 4(κανονικά")
 print('\n')
 print("ΠΡΟΣΟΧΗ! Οι λίστες εξ' ορισμού προεπιλογής  'all_teachers', 'teacher_name_list', και 'general_studies_teachers', που είναι εσωτερικές")
 print("στο πρόγραμμα είναι έγκυρες για περίπου το Οκτώβριο 2026, ότι αλλαγές γίνουν από τότε πρέπει να αποθηκευτούν σε αρχεία JSON")
@@ -131,16 +133,16 @@ except:
     event_log_list.append(event_log_entry)
     print('\n')
     teacher_name_list=[
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Trikatsoula","Karageorgi","Kapaklis","Maniatis","Kalogeraki","Kalatha","empty"],#Α1
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Sakka","Karageorgi","Kapaklis","Maniatis","Kalogeraki","Kalatha","empty"],#Α2
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Pandosti_vocational","Efthimiadis","Maniatis","Dispiraki","Kalogeraki","Spanos","empty"],#Βγ
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Pandosti_vocational","Efthimiadis","Skokos","Karadzoulias","Kapaklis","Spanos","empty"],#Βμ
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Pandosti_vocational","Efthimiadis","Sakka","Trikatsoula","Karageorgi","Spanos","empty"],#Βο
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Tserpe","Zevgitis","Kalatha","Dimopoulos","Spanos","empty"],#Βπ
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Skokos","Karadzoulias","Kapaklis","Spanos","empty"],#Γαφ
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Maniatis","Dispiraki","Kalogeraki","Spanos","empty"],#Γγ
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Sakka","Trikatsoula","Karageorgi","Spanos","empty"],#Γο
-        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Tserpe","Zevgitis","Kalatha","Dimopoulos","Spanos","empty"]#Γπ
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Trikatsoula","Karageorgi","Kapaklis","Maniatis","Kalogeraki","Kalatha","empty"],#Α1
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Sakka","Karageorgi","Kapaklis","Maniatis","Kalogeraki","Kalatha","empty"],#Α2
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Pandosti_voc","Efthimiadis","Maniatis","Dispiraki","Kalogeraki","Spanos","empty"],#Βγ
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Pandosti_voc","Efthimiadis","Skokos","Karadzoulias","Kapaklis","Spanos","empty"],#Βμ
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Pandosti_voc","Efthimiadis","Sakka","Trikatsoula","Karageorgi","Spanos","empty"],#Βο
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Tserpe","Zevgitis","Kalatha","Dimopoulos","Spanos","empty"],#Βπ
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Skokos","Karadzoulias","Kapaklis","Spanos","empty"],#Γαφ
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Maniatis","Dispiraki","Kalogeraki","Spanos","empty"],#Γγ
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Sakka","Trikatsoula","Karageorgi","Spanos","empty"],#Γο
+        ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Tserpe","Zevgitis","Kalatha","Dimopoulos","Spanos","empty"]#Γπ
         ]
 else:
     teacher_name_list=teacher_vocation
@@ -178,16 +180,16 @@ else:
         event_log_list.append(event_log_entry)
         print('\n')
         teacher_name_list=[
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Trikatsoula","Karageorgi","Kapaklis","Maniatis","Kalogeraki","Kalatha","empty"],#Α1
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Sakka","Karageorgi","Kapaklis","Maniatis","Kalogeraki","Kalatha","empty"],#Α2
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Pandosti_vocational","Efthimiadis","Maniatis","Dispiraki","Kalogeraki","Spanos","empty"],#Βγ
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Pandosti_vocational","Efthimiadis","Skokos","Karadzoulias","Kapaklis","Spanos","empty"],#Βμ
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Pandosti_vocational","Efthimiadis","Sakka","Trikatsoula","Karageorgi","Spanos","empty"],#Βο
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Tserpe","Zevgitis","Kalatha","Dimopoulos","Spanos","empty"],#Βπ
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Skokos","Karadzoulias","Kapaklis","Spanos","empty"],#Γαφ
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Maniatis","Dispiraki","Kalogeraki","Spanos","empty"],#Γγ
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Sakka","Trikatsoula","Karageorgi","Spanos","empty"],#Γο
-            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Tserpe","Zevgitis","Kalatha","Dimopoulos","Spanos","empty"]#Γπ
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Trikatsoula","Karageorgi","Kapaklis","Maniatis","Kalogeraki","Kalatha","empty"],#Α1
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Sakka","Karageorgi","Kapaklis","Maniatis","Kalogeraki","Kalatha","empty"],#Α2
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Pandosti_voc","Efthimiadis","Maniatis","Dispiraki","Kalogeraki","Spanos","empty"],#Βγ
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Pandosti_voc","Efthimiadis","Skokos","Karadzoulias","Kapaklis","Spanos","empty"],#Βμ
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Pandosti_voc","Efthimiadis","Sakka","Trikatsoula","Karageorgi","Spanos","empty"],#Βο
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Tserpe","Zevgitis","Kalatha","Dimopoulos","Spanos","empty"],#Βπ
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Skokos","Karadzoulias","Kapaklis","Spanos","empty"],#Γαφ
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Maniatis","Dispiraki","Kalogeraki","Spanos","empty"],#Γγ
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Sakka","Trikatsoula","Karageorgi","Spanos","empty"],#Γο
+            ["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Tserpe","Zevgitis","Kalatha","Dimopoulos","Spanos","empty"]#Γπ
             ]
         check_pass.append(False)
 try:
@@ -201,7 +203,7 @@ except:
     event_log_entry.append(datetime.datetime.now().strftime("event timestamp: date:%d/%m/%Y time:%H:%M:%S day:%A"))
     event_log_list.append(event_log_entry)
     print('\n')
-    general_studies_teachers=["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Spanos"]
+    general_studies_teachers=["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Spanos"]
 else:
     general_studies_teachers=general_studies
     print("Checking structure integrity of 'general_studies_teachers' list...")
@@ -228,7 +230,7 @@ else:
         event_log_entry.append(datetime.datetime.now().strftime("event timestamp: date:%d/%m/%Y time:%H:%M:%S day:%A"))
         event_log_list.append(event_log_entry)
         print('\n')
-        general_studies_teachers=["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_general","Efthimiadis","Spanos"]
+        general_studies_teachers=["Stavropoulou","Georgikou","Mihalopoulos","Pandosti_gen","Efthimiadis","Spanos"]
         check_pass.append(False)
 
 try:
@@ -246,8 +248,8 @@ except:
         "Stavropoulou",
         "Georgikou",
         "Mihalopoulos",
-        "Pandosti_general",
-        "Pandosti_vocational",
+        "Pandosti_gen",
+        "Pandosti_voc",
         "Efthimiadis",
         "Sakka",
         "Trikatsoula",
@@ -300,8 +302,8 @@ else:
             "Stavropoulou",
             "Georgikou",
             "Mihalopoulos",
-            "Pandosti_general",
-            "Pandosti_vocational",
+            "Pandosti_gen",
+            "Pandosti_voc",
             "Efthimiadis",
             "Sakka",
             "Trikatsoula",
@@ -332,9 +334,6 @@ lesson_time_list=["8:20-9:05","9:10-9:50","10:00-10:40","10:50-11:30","11:40-12:
 
 taxi_tmima_name_list=["A1","A2","Bg","Bm","Bo","Bp","Gaf","Gg","Go","Gp"]
 taxi_tmima_index_list=[1,2,3,4,5,6,7,8,9,10]
-menu_range_variable_list=[]
-for i in range(10):
-    menu_range_variable_list.append(len(teacher_name_list[i]))
 
 option_list=[
     "1 to add name to A1",
@@ -627,13 +626,14 @@ def choose_lesson():
             repeat=False
 
 def choose_teacher():
-    global teacher,teacher_name,teacher_index,menu_range_variable,menu_range_variable_list,teacher_index_list,teacher_name_list
+    global teacher,teacher_name,teacher_index,menu_range_variable,menu_range_variable_list,teacher_index_list,teacher_name_list,taxi_tmima_index_list,taxi_tmima_index
     repeat=True
     while repeat==True:
         try:
             print("If no teachers are available in this menu or your teacher of choice is not available, choose",menu_range_variable+1,"to exit,")
             print("then choose 'SUB-MENU' from the main menu and then choose 'EDIT TEACHER DATABASE' to add teachers")
             print('\n')
+            
             try:
                 for i in range(menu_range_variable):
                     print("choose",teacher_index_list[taxi_tmima_index][i],"for",teacher_name_list[taxi_tmima_index][i])
@@ -659,9 +659,11 @@ def choose_teacher():
                 for i,m,n in zip((taxi_tmima_name_list),(taxi_tmima_index_list),(menu_range_variable_list)):
                     if m==taxi_tmima_input:
                         taxi_tmima_name,taxi_tmima_index,menu_range_variable=i,m-1,n
+                        
                 for i in range(menu_range_variable):
                     print("choose",teacher_index_list[taxi_tmima_index][i],"for",teacher_name_list[taxi_tmima_index][i])
                 print('\n')
+                
             print("Choose teacher in range from 1-",menu_range_variable,",or",menu_range_variable+1,"to exit:")
             teacher=int(input("=>>"))
             print('\n')
@@ -671,34 +673,9 @@ def choose_teacher():
                 print("If no teachers are available in this menu or your teacher of choice is not available,choose",menu_range_variable+1,"to exit,")
                 print("then choose 'SUB-MENU' from the main menu and then choose 'EDIT TEACHER DATABASE' to add teachers")
                 print('\n')
-                try:
-                    for i in range(menu_range_variable):
-                        print("choose",teacher_index_list[taxi_tmima_index][i],"for",teacher_name_list[taxi_tmima_index][i])
-                    print('\n')
-                except:
-                    print("Error synchronizing teacher choice menu index...correcting...")
-                    print('\n')
-                    teacher_index_list=[
-                        range(1,len(teacher_name_list[0])+1),
-                        range(1,len(teacher_name_list[1])+1),
-                        range(1,len(teacher_name_list[2])+1),
-                        range(1,len(teacher_name_list[3])+1),
-                        range(1,len(teacher_name_list[4])+1),
-                        range(1,len(teacher_name_list[5])+1),
-                        range(1,len(teacher_name_list[6])+1),
-                        range(1,len(teacher_name_list[7])+1),
-                        range(1,len(teacher_name_list[8])+1),
-                        range(1,len(teacher_name_list[9])+1)
-                        ]
-                    menu_range_variable_list=[]
-                    for i in range(10):
-                        menu_range_variable_list.append(len(teacher_name_list[i]))
-                    for i,m,n in zip((taxi_tmima_name_list),(taxi_tmima_index_list),(menu_range_variable_list)):
-                        if m==taxi_tmima_input:
-                            taxi_tmima_name,taxi_tmima_index,menu_range_variable=i,m-1,n
-                    for i in range(menu_range_variable):
-                        print("choose",teacher_index_list[taxi_tmima_index][i],"for",teacher_name_list[taxi_tmima_index][i])
-                    print('\n')
+                for i in range(menu_range_variable):
+                    print("choose",teacher_index_list[taxi_tmima_index][i],"for",teacher_name_list[taxi_tmima_index][i])
+                print('\n') 
                 print("Choose teacher in range from 1-",menu_range_variable,",or",menu_range_variable+1,"to exit:")
                 teacher=int(input("=>>"))
                 print('\n')
@@ -970,7 +947,7 @@ def read_teacher():
     print('\n')
 
 def taxi_tmima_menu():
-    global teacher,taxi_tmima_name,taxi_tmima_index,menu_range_variable,taxi_tmima_index_list,menu_range_variable_list
+    global teacher,taxi_tmima_name,taxi_tmima_index,menu_range_variable,taxi_tmima_index_list,menu_range_variable_list,taxi_tmima_input
     repeat=True
     while repeat==True:
         try:
@@ -1006,6 +983,16 @@ def taxi_tmima_menu():
                 else:
                     print("Weekly individual student itinerary, general lessons for",taxi_tmima_name)
                     print('\n')
+                hour_search_list_print,lesson_time_list_print,day_search_list_print=[],[],[]
+                for i in hour_search_list:
+                    hour_search_list_print.append(i+(17-len(i))*" ")
+                for i in lesson_time_list:
+                    lesson_time_list_print.append(i+(17-len(i))*" ")
+                for i in day_search_list:
+                    day_search_list_print.append(i+(10-len(i))*" ")
+                print(10*" ",hour_search_list_print)
+                print(10*" ",lesson_time_list_print)
+                print('\n')
                 for i in range(5):
                     taxi_tmima_weekly_table=list(range(7))
                     for n in range(7):
@@ -1024,8 +1011,9 @@ def taxi_tmima_menu():
                                 if teacher in general_studies_teachers:
                                     taxi_tmima_weekly_table[n]=teacher+"_"+"G1"
                                 else:
-                                    taxi_tmima_weekly_table[n]=teacher+"_"+taxi_tmima_name  
-                    print(day_search_list[i],'\t','\t',taxi_tmima_weekly_table)
+                                    taxi_tmima_weekly_table[n]=teacher+"_"+taxi_tmima_name
+                        taxi_tmima_weekly_table[n]+=(17-len(taxi_tmima_weekly_table[n]))*" "
+                    print(day_search_list_print[i],taxi_tmima_weekly_table)
                     print('\n')
                 print("Returning to main menu.")
                 print('\n')
@@ -1037,16 +1025,18 @@ def name():
         try:
             name_allocation=input("Type in surname of teacher:")
             print('\n')
-            while "EDIT" in name_allocation or "EXIT" in name_allocation or "DATABASE" in name_allocation or "MENU" in name_allocation or "empty" in name_allocation or name_allocation.isalpha()==False or name_allocation[0].isupper()==False or name_allocation[1:].islower()==False or len(name_allocation)<4:
+            while "EDIT" in name_allocation or "EXIT" in name_allocation or "DATABASE" in name_allocation or "MENU" in name_allocation or "empty" in name_allocation or name_allocation.isalpha()==False or name_allocation[0].isupper()==False or name_allocation[1:].islower()==False or len(name_allocation)<4 or len(name_allocation)>13:
                 print("ERROR: Try again")
                 if name_allocation[0].isupper()==False:
                     print("ERROR: Name must start with a capital letter")
                 if name_allocation.isalpha()==False:
-                    print("ERROR: Name must not contain numbers or special characters, but allows for '_general' or' _vocational'")
+                    print("ERROR: Name must not contain numbers or special characters, but allows for '_gen' or' _voc'")
                 if "EDIT" in name_allocation or "EXIT" in name_allocation or "DATABASE" in name_allocation:
                     print("ERROR: Name must not contain system commands")
                 if len(name_allocation)<4:
                     print("ERROR: Name must be at least 4 characters long")
+                if len(name_allocation)>15:
+                    print("ERROR: Name must be no greater than 13 characters long")
                 print('\n')
                 name_allocation=input("Type in surname of teacher:")
                 print('\n')
@@ -1860,53 +1850,71 @@ def edit_option_25():
 def edit_option_26():
     global edit_option_end,edit_option
     edit_option_end=True
-    print("NOTE: If you want to add a teacher with privileged access to BOTH general studies AND vocational studies for B1/G1,")
-    print("add (surname) in option 26, the program will create '(surname)_general' and '(surname)_vocational'")
-    print("The program will automatically assign '(surname)_general' to all class sectors, you can assign '(surname)_vocational' later")
-    print('\n')
     name()
-    check=0
-    for i in all_teachers:
-        if i!="EDIT TEACHER DATABASE" and i!="EXIT TO MAIN MENU":
-            if name_allocation in i or i in name_allocation:
-                check+=1
-    if check==0:
-        print("CONFIRM: Add",name_allocation,"with privileged access to both general and vocational classes?")
-        privilege=input("y for YES, any key for NO:")
+    count=0
+    privilege_condition=False
+    name_allocation_1,name_allocation_2=name_allocation+"_gen",name_allocation+"_voc"
+    for i in all_teachers[:-2]:
+        if name_allocation in i:
+            count+=1
+    if name_allocation_1 in all_teachers[:-2] or name_allocation_2 in all_teachers[:-2]:
+        privilege_condition=True
+    if count==0 or privilege_condition==True:
+        print("CONFIRM: Add",name_allocation,"with privileged access to both general and vocational sectors? Or restore")
+        privilege=input("pre-existing priviledged teacher to default setting? y for YES, any key for NO:")
         print('\n')
         if privilege=="y":
-            name_allocation_1,name_allocation_2=name_allocation+"_general",name_allocation+"_vocational"
-            all_teachers.insert(0,name_allocation_1)
-            general_studies_teachers.insert(0,name_allocation_1)
-            event_log_entry=[]
-            x=name_allocation_1,"added to 'all_teachers' and 'general_studies_teachers'"
-            event_log_entry.append(x)
-            event_log_entry.append(datetime.datetime.now().strftime("event timestamp: date:%d/%m/%Y time:%H:%M:%S day:%A"))
-            event_log_list.append(event_log_entry)
-            for i in range(10):
-                teacher_name_list[i].insert(0,name_allocation_1)
+            if name_allocation_1 not in all_teachers:
+                all_teachers.insert(0,name_allocation_1)
+            if name_allocation_1 not in general_studies_teachers:
+                general_studies_teachers.insert(0,name_allocation_1)
+                print(name_allocation_1,"added to 'all_teachers' and 'general_studies_teachers' lists")
+                print('\n')
                 event_log_entry=[]
-                x=name_allocation,"added to",taxi_tmima_name_list[i],"in 'teacher_name_list' as privileged general studies teacher"
+                x=name_allocation_1,"added to 'all_teachers' and 'general_studies_teachers' lists"
                 event_log_entry.append(x)
                 event_log_entry.append(datetime.datetime.now().strftime("event timestamp: date:%d/%m/%Y time:%H:%M:%S day:%A"))
                 event_log_list.append(event_log_entry)
             for i in range(10):
-                print(taxi_tmima_name_list[i],'\t',teacher_name_list[i])
+                if name_allocation_1 not in teacher_name_list[i]:
+                    teacher_name_list[i].insert(0,name_allocation_1)
+                    print(name_allocation_1,"added in 'teacher_name_list' as a privileged general studies teacher to",taxi_tmima_name_list[i])
             print('\n')
-            print("B1/G1 general studies registry",'\t',general_studies_teachers)
-            print('\n')
-            all_teachers.insert(0,name_allocation_2)
             event_log_entry=[]
-            x=name_allocation_2,"added to 'all_teachers'"
+            x=name_allocation_1,"added in 'teacher_name_list' as a privileged general studies teacher, all sectors"
             event_log_entry.append(x)
             event_log_entry.append(datetime.datetime.now().strftime("event timestamp: date:%d/%m/%Y time:%H:%M:%S day:%A"))
             event_log_list.append(event_log_entry)
-            print("Allocation of",name_allocation_1,"to all class sectors and general studies registry, and",name_allocation_2," in central registry CONFIRMED")
+            for i in range(10):
+                print(taxi_tmima_name_list[i],'\t',teacher_name_list[i])
             print('\n')
-        else:
-            print("Allocation CANCELLED")
+            print("B1/G1 general studies registry",'\t',general_studies_teachers)
+            print('\n')     
+            if name_allocation_2 not in all_teachers:
+                all_teachers.insert(0,name_allocation_2)
+                print(name_allocation_2,"added to 'all_teachers'")
+                print('\n')
+                event_log_entry=[]
+                x=name_allocation_2,"added to 'all_teachers'"
+                event_log_entry.append(x)
+                event_log_entry.append(datetime.datetime.now().strftime("event timestamp: date:%d/%m/%Y time:%H:%M:%S day:%A"))
+                event_log_list.append(event_log_entry)
+            for i in range(2,10):
+                if name_allocation_2 not in teacher_name_list[i]:
+                    teacher_name_list[i].insert(0,name_allocation_2)
+                    print(name_allocation_2,"added in 'teacher_name_list' as a privileged vocational teacher to",taxi_tmima_name_list[i])
+            print('\n')
+            event_log_entry=[]
+            x=name_allocation_2,"added in 'teacher_name_list' as a privileged vocational teacher, all sectors except A1/A2"
+            event_log_entry.append(x)
+            event_log_entry.append(datetime.datetime.now().strftime("event timestamp: date:%d/%m/%Y time:%H:%M:%S day:%A"))
+            event_log_list.append(event_log_entry)
+            for i in range(10):
+                print(taxi_tmima_name_list[i],'\t',teacher_name_list[i])
+            print('\n')
     else:
-        print("ERROR: Name already exists in system")
+        print("ERROR: Similar name already exists")
+        print('\n')
     edit_option=-1
 
 def edit_database():
@@ -1915,6 +1923,12 @@ def edit_database():
     while process_repeat==True or edit_option==-1:
         try:
             print("Assign or remove teachers in school central registry, customize availability for assignment menus, error checking/troubleshooting:")
+            print('\n')
+            print("NOTE: If you want to add a teacher with privileged access to BOTH general studies AND vocational studies for B1/G1,")
+            print("add (surname) in option 26, the program will create '(surname)_gen' and '(surname)_voc'")
+            print("The program will automatically assign '(surname)_gen' to all class sectors, and '(surname)_voc' to all B1 and G1 sectors")
+            print("You can remove priviledged teacher from individual class sectors using any remove option, and option 26 again to fill up")
+            print("all default class sectors for an existing privileged teacher that were individually deleted")
             print('\n')
             for i in range(26):
                 print(option_list[i])
@@ -1927,7 +1941,13 @@ def edit_database():
                 print('\n')
                 print("Assign or remove teachers in school central registry, customize availability for assignment menus, error checking/troubleshooting:")
                 print('\n')
-                for i in range(25):
+                print("NOTE: If you want to add a teacher with privileged access to BOTH general studies AND vocational studies for B1/G1,")
+                print("add (surname) in option 26, the program will create '(surname)_gen' and '(surname)_voc'")
+                print("The program will automatically assign '(surname)_gen' to all class sectors, and '(surname)_voc' to all B1 and G1 sectors")
+                print("You can remove priviledged teacher from individual class sectors using any remove option, and option 26 again to fill up")
+                print("all default class sectors for an existing privileged teacher that were individually deleted")
+                print('\n')
+                for i in range(26):
                     print(option_list[i])
                 print("0 to return to SUB-MENU")
                 print('\n')
@@ -2048,7 +2068,6 @@ def global_itinerary_database_manager():
                                                 event_log_list.append(event_log_entry)    
                                     if i==2:
                                         print("The teacher",all_teachers[teacher_choice],"is scheduled for B1",day_search_list[m],hour_search_list[n],lesson_time_list[n])
-                                        print('\n')
                                 elif all_teachers[teacher_choice] in general_studies_teachers and i>=6 and i<=9:
                                     total_G1_count+=1
                                     if total_G1_count==1:
@@ -2066,10 +2085,8 @@ def global_itinerary_database_manager():
                                                 event_log_list.append(event_log_entry)
                                     if i==6:
                                         print("The teacher",all_teachers[teacher_choice],"is scheduled for G1",day_search_list[m],hour_search_list[n],lesson_time_list[n])
-                                        print('\n')
                                 elif all_teachers[teacher_choice] not in general_studies_teachers or i==0 or i==1:
                                     print("The teacher",all_teachers[teacher_choice],"is scheduled for",taxi_tmima_name_list[i],day_search_list[m],hour_search_list[n],lesson_time_list[n])
-                                    print('\n')
                 if count==0:
                     print("The teacher",all_teachers[teacher_choice],"is unavailable or not scheduled yet")              
                 print('\n')
@@ -2088,7 +2105,6 @@ def global_itinerary_database_manager():
                             print("and can also be allocated to vocational class sectors",end=" ")
                         elif all_teachers[teacher_choice] not in general_studies_teachers and i>=2 and i<=9:
                             print("and can also be allocated to grade A or other vocational class sectors",end=" ")
-                    print('\n')
                 if count==0:
                     print(all_teachers[teacher_choice],"currently has no allocation to any class sector but can be allocated in grade A or vocational sectors")
                 print('\n')
@@ -2145,6 +2161,9 @@ try:
                     range(1,len(teacher_name_list[8])+1),#Δείκτες επολογής μενού για επώνυμα δασκάλων Γο
                     range(1,len(teacher_name_list[9])+1)#Δείκτες επολογής μενού για επώνυμα δασκάλων Γπ
                     ]
+                menu_range_variable_list=[]
+                for i in range(10):
+                    menu_range_variable_list.append(len(teacher_name_list[i]))
                 for i,m,n in zip((taxi_tmima_name_list),(taxi_tmima_index_list),(menu_range_variable_list)):
                     if m==taxi_tmima_input:
                         taxi_tmima_name,taxi_tmima_index,menu_range_variable=i,m-1,n
