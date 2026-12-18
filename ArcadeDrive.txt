@@ -1,0 +1,348 @@
+ArcadeDrive.java: Line-by-Line Technical Explanation
+
+This transcript explains each source line for a beginner undergraduate programmer.
+It describes Java syntax, FTC behavior, and the control math used by the robot.
+
+Line 1: package org.firstinspires.ftc.robotcontroller.external.samples;
+The class belongs to the named Java package
+"org.firstinspires.ftc.robotcontroller.external.samples". A package organizes related
+classes and forms part of their full qualified name. It must be the first executable
+statement in the file, apart from comments and whitespace.
+
+Lines 3-8: import statements
+These statements make classes from other packages available by short names.
+
+Line 3: import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+Imports FTC's OpMode base class. OpMode provides the lifecycle and callback methods
+that the SDK calls: init(), start(), loop(), and stop(). It also provides the
+hardwareMap and telemetry objects inherited by ArcadeDrive.
+
+Line 4: import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+Imports the TeleOp annotation used by FTC to identify this as a driver-controlled
+OpMode and make it selectable from the Driver Station.
+
+Line 5: import com.qualcomm.robotcore.hardware.DcMotorEx;
+Imports FTC's extended DC motor interface. It supports the extra motor features used
+here, including setting a run mode and applying power.
+
+Line 6: import com.qualcomm.robotcore.hardware.DcMotorSimple;
+Imports the interface and nested Direction enum used to select forward or reverse
+motor rotation.
+
+Line 7: import com.qualcomm.robotcore.hardware.HardwareMap;
+Imports HardwareMap, an FTC object that connects Java names in code to configured
+hardware names on the Robot Controller. It is used to retrieve motor objects.
+
+Line 8: import org.firstinspires.ftc.robotcore.external.Telemetry;
+Imports the Telemetry interface for sending diagnostic information to the Driver
+Station display.
+
+Line 10: @TeleOp()
+This annotation marks ArcadeDrive as a TeleOp OpMode. The no-argument form
+@TeleOp() means the OpMode is eligible for the Driver Station menu. FTC may derive
+or default the display name from the class name.
+
+Line 11: public class ArcadeDrive extends OpMode {
+Declares the public Java class ArcadeDrive. "public" allows FTC to access it.
+"extends OpMode" means it inherits from the FTC OpMode base class. The opening brace
+begins the class body.
+
+Line 12:     private final TwoWheelDrive drive = new TwoWheelDrive();
+Declares an instance field named drive. "private" hides it outside this class.
+"final" prevents the field reference from being reassigned after initialization.
+"TwoWheelDrive" is a nested class declared later in this file. "new" constructs an
+instance, and the resulting object is assigned to drive.
+
+Line 14:     @Override
+Marks the following method as an override of a method inherited or defined in OpMode.
+It helps the compiler catch a spelling or signature mismatch.
+
+Line 15: 	public void init() {
+Declares the FTC init callback. It is called once when the OpMode is initialized.
+"void" means the method does not return a value.
+
+Line 16: 		drive.init(hardwareMap);
+Calls the nested TwoWheelDrive initialization method. hardwareMap is inherited from
+OpMode and represents the robot's configured hardware. It is passed so the motor
+helper can look up left_motor and right_motor.
+
+Line 17: 		telemetry.addData("Status", "Initialized");
+Adds a status field to the FTC telemetry display. The key is "Status", and the value
+is "Initialized". This line only queues the data; it is normally displayed after
+telemetry.update() is called.
+
+Line 18: 	}
+Closes the init() method.
+
+Line 20:     @Override
+Marks the next method as an OpMode callback override.
+
+Line 21: 	public void start() {
+Declares the FTC start callback. It is called once immediately after the OpMode is
+started and just before repeated loop calls begin.
+
+Line 22: 		reportState("START");
+Calls the local reportState method with "START" as the state label.
+
+Line 23: 	}
+Closes the start() method.
+
+Line 25:     @Override
+Marks the loop() method as an OpMode callback override.
+
+Line 26: 	public void loop() {
+Declares loop(), which FTC calls repeatedly while the OpMode is active. The repetition
+rate is managed by the FTC SDK; code here should be fast and non-blocking.
+
+Line 27: 		double spin = gamepad1.left_stick_x;
+Reads the horizontal position of gamepad 1's left joystick and stores it in the
+double-precision variable spin. Typical movement is from -1.0 (left) to +1.0 (right),
+though FTC may provide a zero value when the stick is centered.
+
+Line 28: 		double throttle = -gamepad1.left_stick_y;
+Reads the vertical position of the left joystick. FTC's joystick convention commonly
+uses a negative y value when pushed upward, so the leading minus sign converts
+forward/up joystick movement into a positive throttle.
+
+Line 29: 		drive.drive(throttle, spin, telemetry);
+Passes the throttle, rotation input, and Telemetry object to the drive helper.
+That method smooths the inputs, calculates motor powers, applies them, and sends
+diagnostic values to the Driver Station.
+
+Line 30:     }
+Closes loop().
+
+Line 32:     @Override
+Marks the stop() method as an OpMode callback override.
+
+Line 33: 	public void stop() {
+Declares the FTC stop callback. It is called when the OpMode is stopped or disabled.
+
+Line 34: 		drive.stop();
+Calls the TwoWheelDrive stop method, which is intended to set both motor powers to
+zero.
+
+Line 35: 		reportState("STOP");
+Calls reportState with "STOP" so a stopping state is sent to telemetry.
+
+Line 36: 	}
+Closes stop().
+
+Line 38:     private void reportState(String state) {
+Declares a private helper method that accepts a String named state and returns no
+value. "private" means only ArcadeDrive itself can call it.
+
+Line 39: 		telemetry.addLine(state);
+Adds state as a separate line in the telemetry display.
+
+Line 40: 		telemetry.update();
+Sends all pending telemetry fields and lines to the Driver Station display. This
+method also commits the values added earlier in init() or by other methods.
+
+Line 41: 	}
+Closes reportState().
+
+Line 43:     public static final class TwoWheelDrive {
+Declares a public, static, final nested class named TwoWheelDrive. "public" permits
+access outside the containing class; "static" means the nested class does not require
+an instance of ArcadeDrive. "final" prohibits subclasses, and the opening brace begins
+its body.
+
+Line 44:         private DcMotorEx leftMotor, rightMotor;
+Declares two private fields of type DcMotorEx. Java permits multiple variables to be
+declared in one statement. Both fields initially refer to null until init() assigns
+motor objects to them.
+
+Line 46:         public void init(HardwareMap hwMap) {
+Declares a public initialization method taking an FTC HardwareMap parameter named
+hwMap. The caller passes the robot's hardware map. "void" means no value is returned.
+
+Line 47:             leftMotor = hwMap.get(DcMotorEx.class, "left_motor");
+Uses hardwareMap.get to retrieve the configured motor object named "left_motor" and
+stores it in leftMotor. The DcMotorEx.class argument tells the hardware map which
+hardware interface to return.
+
+Line 48:             rightMotor = hwMap.get(DcMotorEx.class, "right_motor");
+Performs the corresponding lookup for the configured motor named "right_motor".
+
+Line 49:             leftMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+Sets the left motor to run using encoder feedback. In FTC, RUN_USING_ENCODER asks
+the SDK/controller to use closed-loop speed control rather than directly applying
+only a raw motor voltage/power estimate.
+
+Line 50:             rightMotor.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
+Sets the right motor to RUN_USING_ENCODER. The text is written as a similar call
+to the left motor and configures encoder-based motor control on the right motor.
+
+Line 51:             leftMotor.setDirection(DcMotorSimple.Direction.REVERSE);
+Reverses the command direction for the left motor. This is useful when the physical
+left motor is mounted opposite to the right motor and would otherwise spin the wrong
+way for a positive power command.
+
+Line 52:             rightMotor.setDirection(DcMotorSimple.Direction.FORWARD);
+Leaves right-motor commands in their normal FTC direction.
+
+Line 53:         }
+Closes init().
+
+Line 55:         public void drive(double throttle, double spin, Telemetry telemetry) {
+Declares the public motor-control method. It accepts throttle and spin as Java
+double values and the Telemetry object used for diagnostics.
+
+Line 56:             double absSpin = Math.abs(spin);
+Computes the absolute value of spin. For example, -0.8 becomes 0.8. This value is
+used to determine whether the joystick turn input is close to neutral.
+
+Line 57:             spin = smoothInput(spin, absSpin);
+Replaces spin with the result of smoothInput. The method scales very small turn
+inputs toward zero and leaves larger inputs unchanged.
+
+Line 58:
+Line 59:             double absThrottle = Math.abs(throttle);
+Computes the absolute magnitude of forward/backward throttle.
+
+Line 60:             throttle = smoothInput(throttle, absThrottle);
+Smooths throttle with the dead-zone helper, keeping joystick noise near center from
+producing motor commands.
+
+Line 61:
+Line 62:             double leftPower = throttle + spin;
+Calculates the left wheel command in arcade-drive mixing. Positive throttle moves
+forward, positive spin turns right, and adding spin gives the left wheel more power.
+
+Line 63:             double rightPower = throttle - spin;
+Calculates the right wheel command. Subtracting positive spin gives the right wheel
+less power during a right turn.
+
+Line 64:             double largest = Math.max(Math.abs(leftPower), Math.abs(rightPower));
+Finds the largest absolute motor command. This is used to scale both sides equally
+if either requested power exceeds the valid motor range.
+
+Line 66:             if (largest > 1.0) {
+Starts a conditional. It executes only if at least one motor request has a magnitude
+greater than 1.0.
+
+Line 67:                 leftPower /= largest;
+Divides leftPower by largest. "/=" is shorthand for
+leftPower = leftPower / largest.
+
+Line 68:                 rightPower /= largest;
+Divides rightPower by largest in the same way.
+
+Line 69:             }
+Closes the normalization conditional.
+
+Line 71:             setMotorPowers(leftPower, rightPower);
+Passes the final normalized left and right power values to the helper that sends
+them to the motors.
+
+Line 73:             double angle = Math.toDegrees(Math.atan2(throttle, spin));
+Converts an atan2-based direction angle from radians to degrees. atan2(throttle,
+spin) uses the vertical throttle and horizontal spin as coordinates; Math.toDegrees
+converts the radian result to degrees for human-readable telemetry.
+
+Line 74:             double average_motor_power = (Math.abs(leftPower) + Math.abs(rightPower)) / 2.0;
+Calculates the mean absolute left/right motor power. Absolute values ensure that
+equal forward and reverse magnitudes are both represented as positive output levels.
+
+Line 76:             telemetry.addData("Throttle", "%.2f", throttle);
+Adds smoothed throttle to telemetry, formatted as a decimal with two digits after
+the decimal point.
+
+Line 77:             telemetry.addData("Turn", "%.2f", spin);
+Adds smoothed turn/spin input, also with two decimal places.
+
+Line 78:             telemetry.addData("Left Power", "%.2f", leftPower);
+Adds the final left motor power command to telemetry.
+
+Line 79:             telemetry.addData("Right Power", "%.2f", rightPower);
+Adds the final right motor power command to telemetry.
+
+Line 80:             telemetry.addData("Joystick Angle", "%.2f", angle);
+Adds the calculated joystick/mixed-control angle in degrees.
+
+Line 81:             telemetry.addData("average motor power:", "%.2f", average_motor_power);
+Adds the average absolute motor power with the key
+"average motor power:".
+
+Line 82:         }
+Closes drive().
+
+Line 84:         private double smoothInput(double input, double absInput) {
+Declares a private helper that receives an input and its previously calculated
+absolute value. It returns a double. Private prevents other classes from calling it
+directly.
+
+Line 85: 			return absInput < 0.15 ? input * absInput / 0.15 : input;
+Returns a dead-zone-scaled value when absInput is less than 0.15. The ternary
+operator evaluates:
+- if absInput < 0.15, return input * absInput / 0.15;
+- otherwise, return input unchanged.
+
+For a small positive input, this line reduces it progressively toward zero. For
+example, an input of 0.10 becomes 0.10 * 0.10 / 0.15, or approximately 0.0667.
+An input of -0.10 becomes approximately -0.0667. Values above 0.15, and below -0.15,
+are unchanged.
+
+Line 86: 		}
+Closes smoothInput().
+
+Line 88:         private void setMotorPowers(double leftPower, double rightPower) {
+Declares a private helper to apply left and right power values to the motors.
+
+Line 89: 			if (leftMotor != null) leftMotor.setPower(leftPower);
+Checks that leftMotor exists before calling setPower. FTC motor power normally ranges
+from -1.0 to 1.0: negative reverses the motor, 0 stops it, and positive drives it
+forward in the configured direction.
+
+Line 90: 			if (rightMotor != null) rightMotor.setPower(rightPower);
+Performs the same null check for the right motor and then sends rightPower.
+The guards prevent a NullPointerException if the method is called before init()
+has assigned motor references.
+
+Line 91: 		}
+Closes setMotorPowers().
+
+Line 93:         public void stop() {
+Declares the public stop helper for the TwoWheelDrive object.
+
+Line 94: 			setMotorPowers(0.0, 0.0);
+Calls setMotorPowers with zero for both wheels, instructing both motors to stop.
+
+Line 95: 		}
+Closes the TwoWheelDrive stop() method.
+
+Line 96:     }
+Closes the public static final TwoWheelDrive nested class.
+
+Line 97: }
+Closes the ArcadeDrive class.
+
+Overall execution flow
+
+1. FTC loads ArcadeDrive because @TeleOp marks it as a TeleOp OpMode.
+2. FTC creates the ArcadeDrive object and creates its TwoWheelDrive field.
+3. The init() callback calls TwoWheelDrive.init(hardwareMap), retrieving and
+   configuring the motors and adding "Initialized" telemetry.
+4. When the OpMode starts, reportState("START") sends and updates START telemetry.
+5. Each loop() call reads the left stick: x controls turning and y, with a sign
+   inversion, controls throttle.
+6. TwoWheelDrive.drive() smooths both inputs, mixes them into left and right powers,
+   normalizes combinations that exceed +/-1.0, applies power, and publishes telemetry.
+7. When stopped, TwoWheelDrive.stop() sends zero power to both motors and the
+   START callback helper reports STOP.
+
+Key arcade-drive formula
+
+leftPower  = throttle + spin
+rightPower = throttle - spin
+
+Examples:
+- throttle 0.8, spin 0.0: both wheels receive 0.8, so the robot moves forward.
+- throttle 0.0, spin 0.6: left receives 0.6 and right receives -0.6, creating a
+  right turn or counter-clockwise/clockwise turn depending on motor mounting.
+- throttle 0.6, spin 0.6: left receives 1.2 and right receives 0.0. The code
+  normalizes left and right by dividing both by 1.2, producing left 1.0 and right 0.0.
+
+The normalization step preserves the ratio of left-to-right power while bringing the
+largest command back into the legal -1.0 to +1.0 range.
